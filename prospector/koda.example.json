@@ -1,0 +1,30 @@
+{
+  "company_target": 500,
+  "published_target": 150,
+  "published_stretch": 200,
+  "preparation_limit": 150,
+  "page_size": 40,
+  "max_pages": 40,
+  "max_attempts": 3,
+  "request_interval": 2,
+  "retry_seconds": 10,
+  "max_idle_seconds": 20,
+  "max_steps": 3000,
+  "check_dmarc": false,
+  "priority_segments": [
+    "Odontologia",
+    "Estética",
+    "Academia",
+    "Restaurante",
+    "Serviços profissionais"
+  ],
+  "investment_signals": {},
+  "instagram_reviews": {},
+  "discovery": {
+    "strategy": "phase2",
+    "max_candidates": 2,
+    "evidence_ttl_seconds": 86400,
+    "refresh_evidence": false
+  },
+  "searches": []
+}

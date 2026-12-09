@@ -1,0 +1,30 @@
+{
+  "first": {
+    "items": [
+      {
+        "name": "Clínica de Exemplo",
+        "city": "São Paulo",
+        "state": "SP",
+        "type": "Odontologia",
+        "website": "",
+        "source_url": "",
+        "source_id": "fixture-1"
+      }
+    ],
+    "next_cursor": "segunda"
+  },
+  "segunda": {
+    "items": [
+      {
+        "name": "Estúdio de Exemplo",
+        "city": "São José dos Campos",
+        "state": "SP",
+        "type": "Estética",
+        "website": "",
+        "source_url": "",
+        "source_id": "fixture-2"
+      }
+    ],
+    "next_cursor": ""
+  }
+}

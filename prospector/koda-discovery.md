@@ -1,0 +1,17 @@
+# Descoberta e confirmação de site oficial
+
+A Fase 2 separa domínios candidatos, perfis sociais, diretórios, mapas, sites confirmados e ausência documentada de site. O crawler não trata um mapa ou perfil social como site. Quando faltar um domínio, pesquise nome, endereço e cidade em fontes públicas autorizadas. Use o conector de pesquisa do Codex e registre um manifesto por empresa, ou configure um provedor HTTPS que autorize a consulta e o uso desses resultados. Não raspe os resultados do Google.
+
+O manifesto é um JSON indexado por `identity_namespace:source_id` ou pelo nome exato do registro. Cada entrada pode conter `searched`, a consulta `query` e `results` (lista de `url`, `source_url` e `origin`). Escreva apenas as URLs candidatas e as referências necessárias. Títulos da busca são pistas. A fila lê as páginas públicas para confirmar marca e domínio, com telefone, endereço ou município quando aplicável. Use `first_party_attested: true` em um candidato do manifesto somente após comprovar a relação por outra fonte oficial independente, mantendo a referência em `source_url`. A API de pesquisa não pode autorizar um site por conta própria.
+
+Configure `discovery.manifest` com o caminho do arquivo em relação ao JSON da operação. A opção `discovery.endpoint` usa um provedor autorizado com `authorized: true`, `provider` e opcionalmente `token_env`. O endpoint recebe `q` e retorna `{"items":[{"url":"https://...","source_url":"https://..."}]}`. A pausa por HTTP 429 é registrada para a retomada. Após receber novas pistas ou liberar a cota, rode `koda.py ... refresh-discovery --ids ...` com os IDs escolhidos para recolocar na fila apenas as fichas ainda não confirmadas.
+
+Quando nenhuma busca encontrou site, marque `not_found`. Quando a busca sequer ocorreu, marque `search_pending`. Quando uma página não abriu, marque `unavailable`. Para `no_site_confirmed`, a entrada `absence` precisa ter `source_url` de um perfil oficial, `official_profile_verified: true` e a declaração explícita em `quote`. A falta de URL e a falta de resultados ficam em revisão. Apenas a ausência documentada pode sustentar a recomendação de criação de site.
+
+O cadastro de rede usa `brand`. Use `unit` e endereço completo somente para unidade comercial comprovada. Unidades com endereço distinto permanecem separadas no cadastro. O controle de nova abordagem continua conservador por domínio, telefone e histórico compartilhados.
+
+O painel separa empresas com tentativa concluída, entradas únicas, domínios candidatos, sites oficiais, páginas tentadas, páginas lidas (incluindo candidatos rejeitados), páginas oficiais lidas, DNS de sites, DNS de e-mail, links inválidos e classificação da caixa. Contatos encontrados em candidatos sem confirmação ficam fora da classificação publicado. Cada publicação mantém a URL exata.
+
+Quando o contato first-party está visível em uma página pública oficial, mas indisponível no HTML inicial, uma revisão explícita pode registrar `reviewed_contact` com a URL da página, o telefone ou endereço correspondente ao cadastro, e o e-mail literal, se publicado. O domínio da página deve ser o mesmo candidato e deve existir referência externa de corroboracão. Consultas de provedor jamais ativam essa exceção.
+
+Para reabrir fichas confirmadas após encontrar evidência contraditória, use `refresh-discovery --include-confirmed --ids ...`. A ação se restringe aos IDs informados.
